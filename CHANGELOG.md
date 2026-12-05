@@ -24,6 +24,7 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
+- `CustomStepper` has documentation of its own in place of text describing SwiftUI's `Stepper`, and it states that `onEditingChanged` is not called yet.
 - DocC catalog with an overview and a getting started guide, published for every module by a documentation workflow.
 - The README lists the three kinds of `CustomPicker` selection.
 - `.disabled(true)` inside a `CustomPicker` option does not reach the picker, so the option stays selectable; use `.selectionDisabled()` on the option. Noted in the README.

@@ -1,82 +1,26 @@
 #if !os(tvOS)
 import SwiftUI
 
-/// A control that performs increment and decrement actions.
+/// A stylable control that performs increment and decrement actions.
 ///
-/// Use a stepper control when you want the user to have granular control while
-/// incrementing or decrementing a value. For example, you can use a stepper
-/// to:
+/// Bind it to a value, optionally within bounds or through a format style, or
+/// supply your own actions. A button is disabled when it has nothing to do.
+/// `CustomStepper` is not available on tvOS.
 ///
-///  * Change a value up or down by `1`.
-///  * Operate strictly over a prescribed range.
-///  * Step by specific amounts over a stepper's range of possible values.
+/// ```swift
+/// CustomStepper("Quantity", value: $quantity, in: 1...10)
 ///
-/// The example below uses an array that holds a number of `Color` values,
-/// a local state variable, `value`, to set the control's background
-/// color, and title label. When the user clicks or taps the stepper's
-/// increment or decrement buttons, SwiftUI executes the relevant
-/// closure that updates `value`, wrapping the `value` to prevent overflow.
-/// SwiftUI then re-renders the view, updating the text and background
-/// color to match the current index:
+/// CustomStepper {
+///     Text("Page \(page)")
+/// } onIncrement: {
+///     { page += 1 }
+/// } onDecrement: {
+///     page > 1 ? { page -= 1 } : nil
+/// }
+/// ```
 ///
-///     struct StepperView: View {
-///         @State private var value = 0
-///         let colors: [Color] = [.orange, .red, .gray, .blue,
-///                                .green, .purple, .pink]
-///
-///         func incrementStep() {
-///             value += 1
-///             if value >= colors.count { value = 0 }
-///         }
-///
-///         func decrementStep() {
-///             value -= 1
-///             if value < 0 { value = colors.count - 1 }
-///         }
-///
-///         var body: some View {
-///             Stepper {
-///                 Text("Value: \(value) Color: \(colors[value].description)")
-///             } onIncrement: {
-///                 incrementStep()
-///             } onDecrement: {
-///                 decrementStep()
-///             }
-///             .padding(5)
-///             .background(colors[value])
-///         }
-///     }
-///
-/// ![A view displaying a stepper that uses a text view for stepper's title and that changes the background color of its view when incremented or decremented. The view selects the new background color from a predefined array of colors using the stepper's value as the index.](SwiftUI-Stepper-increment-decrement-closures.png)
-///
-/// The following example shows a stepper that displays the effect of
-/// incrementing or decrementing a value with the step size of `step` with
-/// the bounds defined by `range`:
-///
-///     struct StepperView: View {
-///         @State private var value = 0
-///         let step = 5
-///         let range = 1...50
-///
-///         var body: some View {
-///             Stepper(
-///                 value: $value,
-///                 in: range,
-///                 step: step
-///             ) {
-///                 Text("Current: \(value) in \(range.description) " +
-///                      "stepping by \(step)")
-///             }
-///             .padding(10)
-///         }
-///     }
-///
-/// ![A view displaying a stepper with a step size of five, and a prescribed range of 1 though 50.](SwiftUI-Stepper-value-step-range.png)
-///
-/// Inside a `Form` row, SwiftUI hands one tap to every button in the row, so the
-/// increment and decrement buttons both fire. This is how SwiftUI treats any two
-/// buttons in a row, not something specific to `CustomStepper`. Set
-/// `.buttonStyle(.plain)` on the stepper when you use it in a `Form`.
+/// Replace the whole control with ``CustomStepperStyle``, or only its buttons
+/// with ``CustomStepperElementStyle``.
 @available(iOS 13.0, macOS 10.15, watchOS 9.0, *)
 @available(tvOS, unavailable)
 @MainActor public struct CustomStepper<Label> : View
@@ -91,66 +35,12 @@ where Label : View {
     private let onDecrement: () -> ((() -> Void)?)
     private let onEditingChanged: (Bool) -> Void
 
-    /// Creates a stepper instance that performs the closures you provide when
-    /// the user increments or decrements the stepper.
-    ///
-    /// Use this initializer to create a control with a custom title that
-    /// executes closures you provide when the user clicks or taps the
-    /// stepper's increment or decrement buttons.
-    ///
-    /// The example below uses an array that holds a number of `Color` values,
-    /// a local state variable, `value`, to set the control's background
-    /// color, and title label. When the user clicks or taps on the stepper's
-    /// increment or decrement buttons SwiftUI executes the relevant
-    /// closure that updates `value`, wrapping the `value` to prevent overflow.
-    /// SwiftUI then re-renders the view, updating the text and background
-    /// color to match the current index:
-    ///
-    ///     struct StepperView: View {
-    ///         @State private var value = 0
-    ///         let colors: [Color] = [.orange, .red, .gray, .blue, .green,
-    ///                                .purple, .pink]
-    ///
-    ///         func incrementStep() {
-    ///             value += 1
-    ///             if value >= colors.count { value = 0 }
-    ///         }
-    ///
-    ///         func decrementStep() {
-    ///             value -= 1
-    ///             if value < 0 { value = colors.count - 1 }
-    ///         }
-    ///
-    ///         var body: some View {
-    ///             Stepper {
-    ///                 Text("Value: \(value) Color: \(colors[value].description)")
-    ///             } onIncrement: {
-    ///                 incrementStep()
-    ///             } onDecrement: {
-    ///                 decrementStep()
-    ///             }
-    ///             .padding(5)
-    ///             .background(colors[value])
-    ///         }
-    ///    }
-    ///
-    /// ![A view displaying a stepper that uses a text view for stepper's title
-    ///   and that changes the background color of its view when incremented or
-    ///   decremented. The view selects the new background color from a
-    ///    predefined array of colors using the stepper's value as the
-    ///   index.](SwiftUI-Stepper-increment-decrement-closures.png)
-    ///
+    /// Creates a stepper from your own actions.
     /// - Parameters:
-    ///     - label: A view describing the purpose of this stepper.
-    ///     - onIncrement: The closure to execute when the user clicks or taps
-    ///       the control's plus button.
-    ///     - onDecrement: The closure to execute when the user clicks or taps
-    ///       the control's minus button.
-    ///     - onEditingChanged: A closure called when editing begins and ends.
-    ///       For example, on iOS, the user may touch and hold the increment
-    ///       or decrement buttons on a `Stepper` which causes the execution
-    ///       of the `onEditingChanged` closure at the start and end of
-    ///       the gesture.
+    ///   - label: A view describing the stepper.
+    ///   - onIncrement: Returns the increment action, or `nil` to disable the button.
+    ///   - onDecrement: Returns the decrement action, or `nil` to disable the button.
+    ///   - onEditingChanged: Accepted for parity with `Stepper`; it is not called yet.
     public init(
         @ViewBuilder label: () -> Label,
         onIncrement: @escaping () -> ((() -> Void)?),
@@ -163,21 +53,6 @@ where Label : View {
         self.onEditingChanged = onEditingChanged
     }
 
-    /// The content and behavior of the view.
-    ///
-    /// When you implement a custom view, you must implement a computed
-    /// `body` property to provide the content for your view. Return a view
-    /// that's composed of built-in views that SwiftUI provides, plus other
-    /// composite views that you've already defined:
-    ///
-    ///     struct MyView: View {
-    ///         var body: some View {
-    ///             Text("Hello, World!")
-    ///         }
-    ///     }
-    ///
-    /// For more information about composing views and a view hierarchy,
-    /// see Declaring a Custom View.
     @MainActor public var body: some View {
 
         let resolvedOnIncrement = onIncrement()
@@ -263,15 +138,11 @@ private struct PreviewView: View {
 
     var body: some View {
         VStack {
-            CustomStepper("Value is \(value)", value: $value, step: step) { isChanged in
-                print("Is changed: \(isChanged)")
-            }
+            CustomStepper("Value is \(value)", value: $value, step: step)
             .customStepperStyle(PreviewStepperStyle())
 
             CustomStepper(value: $value, in: 0...10, step: step) {
                 Text("Value is \(value)")
-            } onEditingChanged: {
-                print("Is editing: \($0)")
             }
         }
         .environment(\.lineLimit, 20)
