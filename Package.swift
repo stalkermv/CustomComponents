@@ -45,17 +45,20 @@ let package = Package(
 )
 
 let umbrella: Target = .target(name: "CustomComponents", dependencies: components.map { .target(name: $0.name) })
-let testTarget: Target = .testTarget(name: "CustomComponentsTests", dependencies: ["CustomComponents"])
+/// Hosting and synchronization helpers shared by the tests; not part of any product.
+let testSupport: Target = .target(name: "TestSupport", path: "Tests/TestSupport")
 let componentsTargets: [Target] = components.map { component in
     .target(name: component.name, dependencies: component.dependencies)
 }
 
 /// Components with tests of their own list them here.
 let componentTestTargets: [Target] = [
+    .testTarget(name: "AsyncButtonTests", dependencies: ["AsyncButton", "TestSupport"]),
     .testTarget(name: "CustomPickerTests", dependencies: ["CustomPicker"]),
     .testTarget(name: "DynamicScrollTests", dependencies: ["DynamicScroll"]),
-    .testTarget(name: "CustomTextFieldTests", dependencies: ["CustomTextField"]),
+    .testTarget(name: "CustomTextFieldTests", dependencies: ["CustomTextField", "TestSupport"]),
+    .testTarget(name: "CustomSectionTests", dependencies: ["CustomSection", "TestSupport"]),
     .testTarget(name: "CustomComponentsImportTests", dependencies: ["CustomComponents"]),
 ]
 
-package.targets = [umbrella, testTarget] + componentsTargets + componentTestTargets
+package.targets = [umbrella, testSupport] + componentsTargets + componentTestTargets

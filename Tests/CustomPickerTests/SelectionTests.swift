@@ -55,6 +55,24 @@ struct SelectionTests {
         #expect(values == ["❤️"])
     }
 
+    @Test("The type-erased binding writes matching values and ignores others")
+    func typeErasedBinding() {
+        var single = "a"
+        var multiple: Set<String> = ["a"]
+        let singleBinding = Selection(Binding(get: { single }, set: { single = $0 })).binding
+        let multipleBinding = Selection(Binding(get: { multiple }, set: { multiple = $0 })).binding
+
+        singleBinding.wrappedValue = AnyHashable("b")
+        multipleBinding.wrappedValue = AnyHashable(Set(["b"]))
+        #expect(single == "b")
+        #expect(multiple == ["b"])
+
+        singleBinding.wrappedValue = AnyHashable(1)
+        multipleBinding.wrappedValue = AnyHashable("c")
+        #expect(single == "b")
+        #expect(multiple == ["b"])
+    }
+
     @Test("CustomPicker overloads resolve required, optional, and multiple bindings")
     func overloadResolution() {
         _ = CustomPicker(selection: .constant("a")) {

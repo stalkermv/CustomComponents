@@ -36,8 +36,8 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
     @Binding private var value: F.FormatInput?
 
     @FocusState private var isFocused: Bool
-    @State private var latestError: LocalizedError?
-    @State private var presentedError: LocalizedError?
+    @State private var latestError: (any Error)?
+    @State private var presentedError: (any Error)?
     @State private var localText: String = ""
     @State private var debounceTask: Task<Void, Never>?
     /// The formatted value this field last wrote to the binding. A change to
@@ -153,13 +153,12 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
                 lastWrittenOutput = nil
                 self.value = nil
             }
-            let localized = error as? LocalizedError
-            self.latestError = localized
-            schedulePresentError(localized)
+            self.latestError = error
+            schedulePresentError(error)
         }
     }
 
-    private func schedulePresentError(_ error: LocalizedError?) {
+    private func schedulePresentError(_ error: (any Error)?) {
         debounceTask?.cancel()
 
         switch parseBehavior.errorPresentation(for: error, isFocused: isFocused) {

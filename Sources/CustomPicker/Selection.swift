@@ -67,7 +67,10 @@ enum Selection<T: Hashable> : DynamicProperty {
         case .single(let binding):
             return .init(
                 get: { AnyHashable(binding.wrappedValue) },
-                set: { binding.wrappedValue = $0.base as! T }
+                set: { value in
+                    guard let value = value.base as? T else { return }
+                    binding.wrappedValue = value
+                }
             )
         case .optional(let binding):
             return .init(
@@ -77,7 +80,10 @@ enum Selection<T: Hashable> : DynamicProperty {
         case .multiple(let binding):
             return .init(
                 get: { AnyHashable(binding.wrappedValue) },
-                set: { binding.wrappedValue = $0.base as! Set<T> }
+                set: { value in
+                    guard let values = value.base as? Set<T> else { return }
+                    binding.wrappedValue = values
+                }
             )
         }
     }
