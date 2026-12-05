@@ -11,7 +11,7 @@ import SwiftUI
 ///  * Operate strictly over a prescribed range.
 ///  * Step by specific amounts over a stepper's range of possible values.
 ///
-/// The example below uses an array that holds a number of ``Color`` values,
+/// The example below uses an array that holds a number of `Color` values,
 /// a local state variable, `value`, to set the control's background
 /// color, and title label. When the user clicks or taps the stepper's
 /// increment or decrement buttons, SwiftUI executes the relevant
@@ -98,7 +98,7 @@ where Label : View {
     /// executes closures you provide when the user clicks or taps the
     /// stepper's increment or decrement buttons.
     ///
-    /// The example below uses an array that holds a number of ``Color`` values,
+    /// The example below uses an array that holds a number of `Color` values,
     /// a local state variable, `value`, to set the control's background
     /// color, and title label. When the user clicks or taps on the stepper's
     /// increment or decrement buttons SwiftUI executes the relevant
@@ -177,7 +177,7 @@ where Label : View {
     ///     }
     ///
     /// For more information about composing views and a view hierarchy,
-    /// see <doc:Declaring-a-Custom-View>.
+    /// see Declaring a Custom View.
     @MainActor public var body: some View {
 
         let resolvedOnIncrement = onIncrement()

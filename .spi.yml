@@ -1,0 +1,4 @@
+version: 1
+builder:
+  configs:
+    - documentation_targets: [CustomComponents, AsyncButton, CustomCell, CustomContentUnavailableView, CustomPicker, CustomSection, CustomStepper, CustomTextField, DynamicScroll]

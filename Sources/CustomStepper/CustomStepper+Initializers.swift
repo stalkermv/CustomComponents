@@ -33,7 +33,7 @@ extension CustomStepper {
     ///   increment or decrement buttons.](SwiftUI-Stepper-value-step.png)
     ///
     /// - Parameters:
-    ///   - value: The ``Binding`` to a value that you provide.
+    ///   - value: The `Binding` to a value that you provide.
     ///   - step: The amount to increment or decrement `value` each time the
     ///     user clicks or taps the stepper's increment or decrement buttons.
     ///     Defaults to `1`.
@@ -99,7 +99,7 @@ extension CustomStepper {
     /// prescribed range of 1 though 50.](SwiftUI-Stepper-value-step-range.png)
     ///
     /// - Parameters:
-    ///   - value: A ``Binding`` to a value that you provide.
+    ///   - value: A `Binding` to a value that you provide.
     ///   - bounds: A closed range that describes the upper and lower bounds
     ///     permitted by the stepper.
     ///   - step: The amount to increment or decrement the stepper when the
@@ -149,12 +149,12 @@ extension CustomStepper where Label == Text {
     ///
     /// Use this initializer to create a stepper with a custom title that
     /// executes closures you provide when either of the stepper's increment
-    /// or decrement buttons are pressed. This version of ``Stepper`` doesn't
+    /// or decrement buttons are pressed. This version of `Stepper` doesn't
     /// take a binding to a value, nor does it allow you to specify a range of
     /// acceptable values, or a step value -- it simply calls the closures you
     /// provide when the control's buttons are pressed.
     ///
-    /// The example below uses an array that holds a number of ``Color`` values,
+    /// The example below uses an array that holds a number of `Color` values,
     /// a local state variable, `value`, to set the control's background
     /// color, and title label. When the user clicks or taps on the stepper's
     /// increment or decrement buttons SwiftUI executes the relevant
@@ -228,7 +228,7 @@ extension CustomStepper where Label == Text {
     /// control with a custom title that executes closures you provide when
     /// the user clicks or taps on the stepper's increment or decrement buttons.
     ///
-    /// The example below uses an array that holds a number of ``Color`` values,
+    /// The example below uses an array that holds a number of `Color` values,
     /// a local state variable, `value`, to set the control's background
     /// color, and title label. When the user clicks or taps on the stepper's
     /// increment or decrement buttons SwiftUI executes the relevant
@@ -322,7 +322,7 @@ extension CustomStepper where Label == Text {
     /// - Parameters:
     ///     - titleKey: The key for the stepper's localized title describing
     ///       the purpose of the stepper.
-    ///     - value: A ``Binding`` to a value that you provide.
+    ///     - value: A `Binding` to a value that you provide.
     ///     - step: The amount to increment or decrement `value` each time the
     ///       user clicks or taps the stepper's plus or minus button,
     ///       respectively.  Defaults to `1`.
@@ -381,7 +381,7 @@ extension CustomStepper where Label == Text {
     ///
     /// - Parameters:
     ///     - title: A string describing the purpose of the stepper.
-    ///     - value: The ``Binding`` to a value that you provide.
+    ///     - value: The `Binding` to a value that you provide.
     ///     - step: The amount to increment or decrement `value` each time the
     ///       user clicks or taps the stepper's increment or decrement button,
     ///       respectively. Defaults to `1`.
@@ -442,7 +442,7 @@ extension CustomStepper where Label == Text {
     /// - Parameters:
     ///     - titleKey: The key for the stepper's localized title describing
     ///       the purpose of the stepper.
-    ///     - value: A ``Binding`` to a value that your provide.
+    ///     - value: A `Binding` to a value that your provide.
     ///     - bounds: A closed range that describes the upper and lower bounds
     ///       permitted by the stepper.
     ///     - step: The amount to increment or decrement `value` each time the
@@ -508,7 +508,7 @@ extension CustomStepper where Label == Text {
     ///
     /// - Parameters:
     ///     - title: A string describing the purpose of the stepper.
-    ///     - value: A ``Binding`` to a value that your provide.
+    ///     - value: A `Binding` to a value that your provide.
     ///     - bounds: A closed range that describes the upper and lower bounds
     ///       permitted by the stepper.
     ///     - step: The amount to increment or decrement `value` each time the
@@ -582,7 +582,7 @@ extension CustomStepper {
     ///   increment or decrement buttons.](SwiftUI-Stepper-value-step.png)
     ///
     /// - Parameters:
-    ///   - value: The ``Binding`` to a value that you provide.
+    ///   - value: The `Binding` to a value that you provide.
     ///   - step: The amount to increment or decrement `value` each time the
     ///     user clicks or taps the stepper's increment or decrement buttons.
     ///     Defaults to `1`.
@@ -663,7 +663,7 @@ extension CustomStepper {
     /// prescribed range of 1 though 50.](SwiftUI-Stepper-value-step-range.png)
     ///
     /// - Parameters:
-    ///   - value: A ``Binding`` to a value that you provide.
+    ///   - value: A `Binding` to a value that you provide.
     ///   - bounds: A closed range that describes the upper and lower bounds
     ///     permitted by the stepper.
     ///   - step: The amount to increment or decrement the stepper when the
@@ -752,7 +752,7 @@ extension CustomStepper where Label == Text {
     /// - Parameters:
     ///     - titleKey: The key for the stepper's localized title describing
     ///       the purpose of the stepper.
-    ///     - value: A ``Binding`` to a value that you provide.
+    ///     - value: A `Binding` to a value that you provide.
     ///     - step: The amount to increment or decrement `value` each time the
     ///       user clicks or taps the stepper's plus or minus button,
     ///       respectively.  Defaults to `1`.
@@ -822,7 +822,7 @@ extension CustomStepper where Label == Text {
     ///
     /// - Parameters:
     ///     - title: A string describing the purpose of the stepper.
-    ///     - value: The ``Binding`` to a value that you provide.
+    ///     - value: The `Binding` to a value that you provide.
     ///     - step: The amount to increment or decrement `value` each time the
     ///       user clicks or taps the stepper's increment or decrement button,
     ///       respectively. Defaults to `1`.
@@ -895,7 +895,7 @@ extension CustomStepper where Label == Text {
     /// - Parameters:
     ///     - titleKey: The key for the stepper's localized title describing
     ///       the purpose of the stepper.
-    ///     - value: A ``Binding`` to a value that your provide.
+    ///     - value: A `Binding` to a value that your provide.
     ///     - bounds: A closed range that describes the upper and lower bounds
     ///       permitted by the stepper.
     ///     - step: The amount to increment or decrement `value` each time the
@@ -979,7 +979,7 @@ extension CustomStepper where Label == Text {
     ///
     /// - Parameters:
     ///     - title: A string describing the purpose of the stepper.
-    ///     - value: A ``Binding`` to a value that your provide.
+    ///     - value: A `Binding` to a value that your provide.
     ///     - bounds: A closed range that describes the upper and lower bounds
     ///       permitted by the stepper.
     ///     - step: The amount to increment or decrement `value` each time the

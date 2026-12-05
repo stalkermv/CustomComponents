@@ -221,7 +221,7 @@ extension CustomTextField where Label == Text, F == EmptyParseableFormatStyle {
     /// uses the
     /// <doc://com.apple.documentation/documentation/Foundation/NumberFormatter/Style/decimal>
     /// style, to allow entering a fractional part. As the user types, the bound
-    /// value updates, which in turn updates three ``Text`` views that use
+    /// value updates, which in turn updates three `Text` views that use
     /// different format styles. If the user enters text that doesn't represent
     /// a valid `Double`, the bound value doesn't update.
     ///
