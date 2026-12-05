@@ -13,7 +13,7 @@ extension EnvironmentValues {
     ///
     /// if let error = error {
     ///     Text(error.localizedDescription)
-    ///         .foregroundColor(.red)
+    ///         .foregroundStyle(.red)
     /// }
     /// ```
     ///

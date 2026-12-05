@@ -16,8 +16,8 @@ private struct PreviewButtonStyle: ButtonStyle {
         .padding()
         .background(configuration.isPressed ? Color.gray : Color.blue)
         .opacity(isEnabled ? 1 : 0.5)
-        .foregroundColor(.white)
-        .cornerRadius(8)
+        .foregroundStyle(.white)
+        .clipShape(.rect(cornerRadius: 8))
     }
 }
 
@@ -32,12 +32,7 @@ private struct PreviewView: View {
             NavigationLink {
                 VStack {
                     AsyncButton(role: .destructive) {
-                        do {
-                            try await Task.sleep(for: .seconds(3))
-                            print("Destructive action completed")
-                        } catch {
-                            print("Error: \(error)")
-                        }
+                        try? await Task.sleep(for: .seconds(3))
                     } label: {
                         Text("Destructive")
                     }
@@ -63,12 +58,7 @@ private struct PreviewView: View {
     }
 
     private func someAction() async {
-        do {
-            try await Task.sleep(for: .seconds(2))
-            print("Action completed")
-        } catch {
-            print("Error: \(error)")
-        }
+        try? await Task.sleep(for: .seconds(2))
     }
 }
 

@@ -93,7 +93,7 @@ private struct PreviewCellStyle: CustomCellStyle {
 
             Text("Line limit: \(String(describing: lineLimit))")
                 .font(.caption)
-                .foregroundColor(.gray)
+                .foregroundStyle(.gray)
                 .padding(.leading, 8)
         }
         .padding()

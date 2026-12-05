@@ -83,11 +83,11 @@ private struct PreviewSectionStyle: CustomSectionStyle {
             configuration.content
             configuration.footer
                 .font(.footnote)
-                .foregroundColor(.gray)
+                .foregroundStyle(.gray)
 
             Text("Line limit: \(String(describing: lineLimit))")
                 .font(.subheadline)
-                .foregroundColor(.green)
+                .foregroundStyle(.green)
         }
     }
 }
@@ -97,15 +97,15 @@ private struct PreviewAlternativeSectionStyle: CustomSectionStyle {
         VStack(alignment: .leading) {
             configuration.header
                 .font(.title)
-                .foregroundColor(.blue)
+                .foregroundStyle(.blue)
             configuration.content
             configuration.footer
                 .font(.caption)
-                .foregroundColor(.red)
+                .foregroundStyle(.red)
         }
         .padding(8)
         .background(Color.gray.opacity(0.2))
-        .cornerRadius(8)
+        .clipShape(.rect(cornerRadius: 8))
     }
 }
 
