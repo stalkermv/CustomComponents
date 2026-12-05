@@ -136,7 +136,8 @@ struct AsyncButtonExecutionTests {
     func release(options: AsyncButtonOptions, cancelled: Bool) async {
         let action = Action()
         var execution: AsyncButtonExecution? = makeExecution()
-        weak var released = execution
+        weak var released: AsyncButtonExecution?
+        released = execution
         execution?.start(options: options, action.body)
         await action.started.wait()
 
