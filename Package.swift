@@ -57,7 +57,9 @@ let componentsTargets: [Target] = components.map { component in
 let componentTestTargets: [Target] = [
     .testTarget(name: "AsyncButtonTests", dependencies: ["AsyncButton", "TestSupport"]),
     .testTarget(name: "CustomPickerTests", dependencies: ["CustomPicker"]),
-    .testTarget(name: "DynamicScrollTests", dependencies: ["DynamicScroll"]),
+    .testTarget(name: "DynamicScrollTests", dependencies: ["DynamicScroll", "TestSupport"]),
+    .testTarget(name: "CustomCellTests", dependencies: ["CustomCell"]),
+    .testTarget(name: "CustomStepperTests", dependencies: ["CustomStepper"]),
     .testTarget(name: "CustomTextFieldTests", dependencies: ["CustomTextField", "TestSupport"]),
     .testTarget(name: "CustomSectionTests", dependencies: ["CustomSection", "TestSupport"]),
     .testTarget(name: "CustomComponentsImportTests", dependencies: ["CustomComponents"]),
