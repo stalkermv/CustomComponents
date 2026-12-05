@@ -1,10 +1,4 @@
 #if !os(tvOS)
-//
-//  CustomStepperElementConfiguration.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
 /// A configuration object passed to custom increment and decrement element styles.
 ///
 /// Provides closures for handling user-initiated increment and decrement actions.

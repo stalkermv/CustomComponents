@@ -1,10 +1,4 @@
 #if !os(tvOS)
-//
-//  View+CustomStepperStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
 import SwiftUI
 
 extension View {

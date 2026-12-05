@@ -1,10 +1,4 @@
 #if !os(tvOS)
-//
-//  CustomStepperStyleConfiguration.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
 import SwiftUI
 
 /// A configuration object provided to custom stepper styles.

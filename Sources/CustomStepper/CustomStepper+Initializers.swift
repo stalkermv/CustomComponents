@@ -1,11 +1,4 @@
 #if !os(tvOS)
-//
-//  CustomStepper+Initializers.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 12.05.2025.
-//
-
 import SwiftUI
 
 @available(iOS 13.0, macOS 10.15, watchOS 9.0, *)

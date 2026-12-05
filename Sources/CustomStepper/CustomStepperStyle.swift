@@ -1,10 +1,4 @@
 #if !os(tvOS)
-//
-//  CustomStepperStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
 import SwiftUI
 
 /// A protocol that defines the complete visual layout and behavior of a custom stepper.

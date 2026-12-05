@@ -1,10 +1,4 @@
 #if !os(tvOS)
-//
-//  CustomStepper.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
 import SwiftUI
 
 /// A control that performs increment and decrement actions.
