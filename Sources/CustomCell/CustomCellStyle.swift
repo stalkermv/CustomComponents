@@ -1,9 +1,3 @@
-//
-//  CustomCellStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 06.08.2024.
-//
-
 import SwiftUI
 
 /// A protocol that defines the visual appearance of a `CustomCell`.

@@ -1,16 +1,9 @@
-//
-//  AsyncButton.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 12.05.2025.
-//
-
 import SwiftUI
 
 private struct PreviewButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.isLoading) private var isLoading
-    
+
     func makeBody(configuration: Configuration) -> some View {
         ZStack {
             if isLoading {
@@ -35,7 +28,7 @@ private struct PreviewView: View {
             NavigationLink(destination: Text("Destination")) {
                 Text("Go to Destination")
             }
-            
+
             NavigationLink {
                 VStack {
                     AsyncButton(role: .destructive) {
@@ -48,7 +41,7 @@ private struct PreviewView: View {
                     } label: {
                         Text("Destructive")
                     }
-                    
+
                     AsyncButton(options: .detachesTask, action: someAction) {
                         Text("Detached")
                     }
@@ -56,11 +49,11 @@ private struct PreviewView: View {
             } label: {
                 Text("Destructive Navigation")
             }
-            
+
             AsyncButton(options: .loadingIndicatorHidden, action: someAction) {
                 Text("No Loading Indicator")
             }
-            
+
             AsyncButton(options: .enabledDuringExecution, action: someAction) {
                 Text("Enabled")
             }
@@ -68,7 +61,7 @@ private struct PreviewView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .buttonStyle(PreviewButtonStyle())
     }
-    
+
     private func someAction() async {
         do {
             try await Task.sleep(for: .seconds(2))

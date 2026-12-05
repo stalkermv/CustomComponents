@@ -9,10 +9,10 @@ struct Component {
         .product(name: "SwiftUIHelpers", package: "SwiftUIHelpers"),
         .product(name: "SwiftUIBackports", package: "SwiftUIBackports"),
     ]
-    
+
     let name: String
     let dependencies: [Target.Dependency]
-    
+
     init(name: String, dependencies: [Target.Dependency] = sharedDependencies) {
         self.name = name
         self.dependencies = dependencies

@@ -1,10 +1,3 @@
-//
-//  AsyncButtonExecutionModifier.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 13.05.2025.
-//
-
 import SwiftUI
 
 struct AsyncButtonExecutionModifier: ViewModifier {
@@ -12,9 +5,9 @@ struct AsyncButtonExecutionModifier: ViewModifier {
     let options: AsyncButtonOptions
     @Binding var isDisabled: Bool
     let action: () async -> Void
-    
+
     @StateObject private var execution = AsyncButtonExecution()
-    
+
     func body(content: Content) -> some View {
         content.onChange(of: executionID) { newValue in
             if newValue != nil {
@@ -30,7 +23,7 @@ struct AsyncButtonExecutionModifier: ViewModifier {
         }
         .environment(\.isLoading, execution.isLoading)
     }
-    
+
     private func performAction() {
         execution.start(options: options, action)
     }

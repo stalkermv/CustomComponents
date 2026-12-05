@@ -1,18 +1,11 @@
-//
-//  CustomPicker.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 13.05.2025.
-//
-
 import SwiftUI
 import SwiftUIBackports
 
 public struct CustomPicker<SelectionValue: Hashable, Content: View, Label: View>: View {
     @Environment(\.customPickerStyle) private var style
-    
+
     private let selection: Selection<SelectionValue>
-    
+
     private let content: Content
     private let label: Label
     private let currentValueLabel: AnyView?
@@ -157,7 +150,7 @@ struct CustomPickerResolver<Style>: View
 where Style: CustomPickerStyle {
     let style: Style
     let configuration: CustomPickerConfiguration<AnyHashable>
-    
+
     var body: some View {
         style.makeBody(configuration: configuration)
     }
@@ -190,7 +183,7 @@ extension CustomPicker {
             Text(titleKey)
         }
     }
-    
+
     public init(
         _ title: String,
         selection: Binding<Set<SelectionValue>>,
@@ -234,7 +227,7 @@ extension CustomPicker where Label == EmptyView {
 
 private struct PreviewView: View {
     @State private var selectedValue: Int = 1
-    
+
     var body: some View {
         CustomPicker(selection: $selectedValue) {
             ForEach(0..<10) { value in
@@ -258,7 +251,7 @@ struct MyPickerStyle: CustomPickerStyle {
         }
         .background(.red)
     }
-    
+
     func makeItem(configuration: ItemConfiguration) -> some View {
         configuration.label
             .padding(10)

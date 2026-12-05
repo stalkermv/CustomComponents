@@ -1,10 +1,3 @@
-//
-//  CustomTextField.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 13.05.2025.
-//
-
 import SwiftUI
 
 /// A customizable and stylable text field with parsing and formatting capabilities.
@@ -35,13 +28,13 @@ public struct CustomTextField<Label, F> : View
 where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
     @Environment(\.customTextFieldStyle) var customTextFieldStyle
     @Environment(\.parseBehavior) private var parseBehavior
-    
+
     private let label: Label
     private let prompt: Text?
     private let axis: Axis
     private let format: F
     @Binding private var value: F.FormatInput?
-    
+
     @FocusState private var isFocused: Bool
     @State private var latestError: LocalizedError?
     @State private var presentedError: LocalizedError?
@@ -50,7 +43,7 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
     /// The formatted value this field last wrote to the binding. A change to
     /// any other value came from outside, such as a reset.
     @State private var lastWrittenOutput: String?
-    
+
     private var textBinding: Binding<String> {
         Binding(
             get: {
@@ -64,7 +57,7 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
             set: { updateValue($0) }
         )
     }
-    
+
     /// Initializes a new `CustomTextField` using a parseable format style.
     ///
     /// - Parameters:
@@ -86,7 +79,7 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
         self.prompt = prompt
         self.axis = axis
     }
-    
+
     public var body: some View {
         let style = TextFieldStyleProxy { label in
             let configuration = CustomTextFieldStyleConfiguration(
@@ -96,12 +89,12 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
                 axis: axis,
                 isFocused: $isFocused
             )
-            
+
             let resolved = customTextFieldStyle.resolve(configuration: configuration)
-            
+
             return AnyView(resolved)
         }
-        
+
         if #available(iOS 16.0, *) {
             TextField(
                 text: textBinding,
@@ -137,15 +130,15 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
             }
         }
     }
-    
+
     private func updateValue(_ newText: String) {
         localText = newText
-        
+
         // Hide error immediately when user types (if configured)
         if parseBehavior.hidesErrorOnInput {
             presentedError = nil
         }
-        
+
         do {
             let parsedValue = try format.parseStrategy.parse(newText)
             lastWrittenOutput = format.format(parsedValue)
@@ -165,10 +158,10 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
             schedulePresentError(localized)
         }
     }
-    
+
     private func schedulePresentError(_ error: LocalizedError?) {
         debounceTask?.cancel()
-        
+
         switch parseBehavior.errorPresentation(for: error, isFocused: isFocused) {
         case .now:
             presentedError = error
@@ -202,12 +195,12 @@ where Label: View, F: ParseableFormatStyle, F.FormatOutput == String {
         latestError = nil
         presentedError = nil
     }
-    
+
     private func readValue() -> F.FormatOutput? {
         guard let value else { return nil }
         return format.format(value)
     }
-    
+
     /// Syncs `localText` from the current value so that `.raw` mode
     /// shows the formatted content when the view first appears.
     private func syncLocalText() {
@@ -247,7 +240,7 @@ extension CustomTextField where F == EmptyParseableFormatStyle {
 private struct ResolvedCustomTextField<Style: CustomTextFieldStyle>: View {
     let configuration: CustomTextFieldStyleConfiguration
     let style: Style
-    
+
     var body: some View {
         style.makeBody(configuration: configuration)
     }
@@ -272,7 +265,7 @@ private let previewBarFill: AnyShapeStyle = {
 
 private struct DemoTextFieldStyle: CustomTextFieldStyle {
     @Environment(\.lineLimit) private var lineLimit
-    
+
     func makeBody(configuration: Configuration) -> some View {
         HStack {
             configuration.label
@@ -302,24 +295,24 @@ private struct DemoTextFieldStyle: CustomTextFieldStyle {
 
 @available(iOS 16.0, *)
 private struct PreviewView: View {
-    
+
     @State private var text = ""
     @State private var text2 = ""
     @State private var text3 = ""
-    
+
     var body: some View {
         CustomTextField("Test", text: $text)
             .padding()
             .customTextFieldStyle(DemoTextFieldStyle())
-        
+
         CustomTextField("Test", text: $text2)
             .padding()
             .customTextFieldStyle(DemoTextFieldStyle())
-        
+
         CustomTextField("Test", text: $text3)
             .padding()
             .customTextFieldStyle(DemoTextFieldStyle())
-        
+
         TextField("Test", text: $text)
             .background {
                 RoundedRectangle(cornerRadius: 12)

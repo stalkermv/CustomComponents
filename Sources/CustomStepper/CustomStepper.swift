@@ -87,11 +87,11 @@ import SwiftUI
 @available(tvOS, unavailable)
 @MainActor public struct CustomStepper<Label> : View
 where Label : View {
-    
+
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.customStepperStyle) private var style
     @Environment(\.customStepperElementStyle) private var elementStyle
-    
+
     private let label: Label
     private let onIncrement: () -> ((() -> Void)?)
     private let onDecrement: () -> ((() -> Void)?)
@@ -185,21 +185,21 @@ where Label : View {
     /// For more information about composing views and a view hierarchy,
     /// see <doc:Declaring-a-Custom-View>.
     @MainActor public var body: some View {
-        
+
         let resolvedOnIncrement = onIncrement()
         let resolvedOnDecrement = onDecrement()
-        
+
         let elementConfiguration = CustomStepperElementConfiguration(
             onIncrement: resolvedOnIncrement ?? {},
             onDecrement: resolvedOnDecrement ?? {}
         )
-        
+
         let decrement = (elementStyle ?? style).makeDecrement(configuration: elementConfiguration)
             .disabled(resolvedOnDecrement == nil)
-        
+
         let increment = (elementStyle ?? style).makeIncrement(configuration: elementConfiguration)
             .disabled(resolvedOnIncrement == nil)
-        
+
         let configuration = CustomStepperConfiguration(
             label: .init(body: .init(label)),
             onIncrement: resolvedOnIncrement ?? {},
@@ -207,7 +207,7 @@ where Label : View {
             decrement: .init(body: .init(decrement)),
             increment: .init(body: .init(increment))
         )
-        
+
         let view = style.resolve(configuration)
         AnyView(view)
     }
@@ -217,7 +217,7 @@ private struct CustomStepperResolver<Style>: View
 where Style: CustomStepperStyle {
     let style: Style
     let configuration: CustomStepperConfiguration
-    
+
     var body: some View {
         style.makeBody(configuration: configuration)
     }
@@ -245,7 +245,7 @@ private struct PreviewStepperStyle: CustomStepperStyle {
         .padding()
         .background(Color.gray)
     }
-    
+
     func makeIncrement(configuration: CustomStepperElementConfiguration) -> some View {
         Button(action: configuration.onIncrement) {
             Image(systemName: "plus")
@@ -253,7 +253,7 @@ private struct PreviewStepperStyle: CustomStepperStyle {
                 .foregroundStyle(.purple)
         }
     }
-    
+
     func makeDecrement(configuration: CustomStepperElementConfiguration) -> some View {
         Button(action: configuration.onDecrement) {
             Image(systemName: "minus")
@@ -266,14 +266,14 @@ private struct PreviewView: View {
     @State private var value = 0
 
     private let step = 1
-    
+
     var body: some View {
         VStack {
             CustomStepper("Value is \(value)", value: $value, step: step) { isChanged in
                 print("Is changed: \(isChanged)")
             }
             .customStepperStyle(PreviewStepperStyle())
-            
+
             CustomStepper(value: $value, in: 0...10, step: step) {
                 Text("Value is \(value)")
             } onEditingChanged: {

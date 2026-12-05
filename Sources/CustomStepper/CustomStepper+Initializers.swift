@@ -61,11 +61,11 @@ extension CustomStepper {
         let onIncrement = {
             value.wrappedValue = value.wrappedValue.advanced(by: step)
         }
-        
+
         let onDecrement = {
             value.wrappedValue = value.wrappedValue.advanced(by: -step)
         }
-        
+
         self.init(
             label: label,
             onIncrement: { onIncrement },
@@ -619,7 +619,7 @@ extension CustomStepper {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         let onDecrement: () -> Void = {
             // Decrement the value, then use format to apply it back
             let newValue = value.wrappedValue.advanced(by: -step)
@@ -627,7 +627,7 @@ extension CustomStepper {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         self.init(
             label: label,
             onIncrement: { onIncrement },
@@ -703,7 +703,7 @@ extension CustomStepper {
                 value.wrappedValue = max(min(formattedValue, bounds.upperBound), bounds.lowerBound)
             }
         }
-        
+
         let onDecrement: () -> Void = {
             // Decrement the value, then use format to apply it back
             let newValue = value.wrappedValue.advanced(by: -step)
@@ -711,7 +711,7 @@ extension CustomStepper {
                 value.wrappedValue = max(min(formattedValue, bounds.upperBound), bounds.lowerBound)
             }
         }
-        
+
         self.init(
             label: label,
             onIncrement: {
@@ -788,7 +788,7 @@ extension CustomStepper where Label == Text {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         let onDecrement: () -> Void = {
             // Decrement the value, then use format to apply it back
             let newValue = value.wrappedValue.advanced(by: -step)
@@ -796,7 +796,7 @@ extension CustomStepper where Label == Text {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         self.init(
             label: { Text(titleKey) },
             onIncrement: { onIncrement },
@@ -865,7 +865,7 @@ extension CustomStepper where Label == Text {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         self.init(
             label: { Text(title) },
             onIncrement: { onIncrement },
@@ -934,7 +934,7 @@ extension CustomStepper where Label == Text {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         let onDecrement: () -> Void = {
             // Decrement the value, then use format to apply it back
             let newValue = value.wrappedValue.advanced(by: -step)
@@ -942,7 +942,7 @@ extension CustomStepper where Label == Text {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         self.init(
             label: { Text(titleKey) },
             onIncrement: {
@@ -1018,7 +1018,7 @@ extension CustomStepper where Label == Text {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         let onDecrement: () -> Void = {
             // Decrement the value, then use format to apply it back
             let newValue = value.wrappedValue.advanced(by: -step)
@@ -1026,7 +1026,7 @@ extension CustomStepper where Label == Text {
                 value.wrappedValue = formattedValue
             }
         }
-        
+
         self.init(
             label: { Text(title) },
             onIncrement: {

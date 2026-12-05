@@ -1,30 +1,23 @@
-//
-//  Selection.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 13.05.2025.
-//
-
 import SwiftUI
 
 enum Selection<T: Hashable> : DynamicProperty {
     case single(Binding<T>)
     case optional(Binding<T?>)
     case multiple(Binding<Set<T>>)
-    
+
     @_disfavoredOverload
     init(_ binding: Binding<T>) {
         self = .single(binding)
     }
-    
+
     init(_ binding: Binding<T?>) {
         self = .optional(binding)
     }
-    
+
     init(_ binding: Binding<Set<T>>) {
         self = .multiple(binding)
     }
-    
+
     func contains(_ value: T) -> Bool {
         switch self {
         case .single(let binding):
@@ -35,7 +28,7 @@ enum Selection<T: Hashable> : DynamicProperty {
             return binding.wrappedValue.contains(value)
         }
     }
-    
+
     func select(_ value: T) {
         switch self {
         case .single(let binding):
@@ -46,7 +39,7 @@ enum Selection<T: Hashable> : DynamicProperty {
             binding.wrappedValue.insert(value)
         }
     }
-    
+
     func deselect(_ value: T) {
         switch self {
         case .single:
@@ -60,7 +53,7 @@ enum Selection<T: Hashable> : DynamicProperty {
             binding.wrappedValue.remove(value)
         }
     }
-    
+
     func toggle(_ value: T) {
         if contains(value) {
             deselect(value)
@@ -68,7 +61,7 @@ enum Selection<T: Hashable> : DynamicProperty {
             select(value)
         }
     }
-    
+
     @MainActor var binding: Binding<AnyHashable> {
         switch self {
         case .single(let binding):

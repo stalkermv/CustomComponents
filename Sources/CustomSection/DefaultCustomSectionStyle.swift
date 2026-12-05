@@ -1,7 +1,3 @@
-//
-//  Created by Valeriy Malishevskyi on 10.06.2024.
-//
-
 import SwiftUI
 
 struct DefaultCustomSectionStyle: CustomSectionStyle {

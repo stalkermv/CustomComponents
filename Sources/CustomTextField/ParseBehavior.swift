@@ -1,8 +1,3 @@
-//
-//  ParseBehavior.swift
-//  CustomComponents
-//
-
 import SwiftUI
 
 /// Controls how `CustomTextField` handles parsing, error display, and text presentation
@@ -62,11 +57,11 @@ public struct ParseBehavior: Sendable, Equatable {
 
     // MARK: - Factory Methods
 
-    /// Rewrites displayed text to the formatted output.  
+    /// Rewrites displayed text to the formatted output.
     /// Errors appear immediately. Default behavior.
     public static let strict = ParseBehavior(textDisplay: .formatted)
 
-    /// Keeps user's raw input visible.  
+    /// Keeps user's raw input visible.
     /// Errors stay hidden while the user types and appear when the field loses focus.
     public static let lenient = ParseBehavior(
         textDisplay: .raw,

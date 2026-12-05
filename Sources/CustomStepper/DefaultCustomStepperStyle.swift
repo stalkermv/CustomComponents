@@ -15,13 +15,13 @@ public struct DefaultCustomStepperStyle: CustomStepperStyle {
             configuration.increment
         }
     }
-    
+
     public func makeDecrement(configuration: CustomStepperElementConfiguration) -> some View {
         Button(action: configuration.onDecrement) {
             Image(systemName: "minus")
         }
     }
-    
+
     public func makeIncrement(configuration: CustomStepperElementConfiguration) -> some View {
         Button(action: configuration.onIncrement) {
             Image(systemName: "plus")

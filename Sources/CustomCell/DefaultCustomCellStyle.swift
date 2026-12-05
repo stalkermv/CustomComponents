@@ -1,9 +1,3 @@
-//
-//  DefaultCustomCellStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 06.08.2024.
-//
-
 import SwiftUI
 import SwiftUIHelpers
 
@@ -20,13 +14,13 @@ public struct DefaultCustomCellStyle: CustomCellStyle {
 
             VStack(alignment: .leading) {
                 configuration.label
-                
+
                 configuration.secondaryLabel
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            
+
             configuration.accessory
                 .foregroundStyle(.tint)
         }

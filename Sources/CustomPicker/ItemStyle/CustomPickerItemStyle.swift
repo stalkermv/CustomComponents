@@ -1,10 +1,3 @@
-//
-//  CustomPickerItemStyle.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 13.05.2025.
-//
-
 import SwiftUI
 
 /// How one option in a picker is drawn, and — where a style needs it — what

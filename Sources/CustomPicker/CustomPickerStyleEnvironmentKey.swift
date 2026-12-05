@@ -1,11 +1,3 @@
-//
-//  CustomPickerStyleEnvironmentKey.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 13.05.2025.
-//
-
-
 import SwiftUI
 
 extension View {
@@ -13,7 +5,7 @@ extension View {
     where S.ItemBody == Never {
         environment(\.customPickerStyle, style)
     }
-    
+
     @_disfavoredOverload
     public func customPickerStyle<S: CustomPickerStyle>(_ style: S) -> some View {
         self.environment(\.customPickerStyle, style)
