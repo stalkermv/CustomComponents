@@ -31,12 +31,18 @@ struct CustomPickerItem<SelectionValue: Hashable> : View {
         // `.selectionDisabled(_:)` is the modifier that reaches the picker.
         let isDisabled = subview.traitValues.selectionDisabled || tag == nil
 
+        let isEnabled = isDisabled == false && isEnvironmentEnabled
         let configuration = CustomPickerItemConfiguration(
             selection: selection.binding,
             tag: tag,
             isSelected: isSelected,
-            isEnabled: isDisabled == false && isEnvironmentEnabled,
-            label: .init(body: AnyView(subview))
+            isEnabled: isEnabled,
+            label: .init(body: AnyView(subview)),
+            action: {
+                if let tag {
+                    selection.toggle(tag)
+                }
+            }
         )
 
         Button {

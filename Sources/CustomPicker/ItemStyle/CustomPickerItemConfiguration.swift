@@ -41,4 +41,13 @@ public struct CustomPickerItemConfiguration<SelectionValue> {
     public let isEnabled: Bool
 
     public let label: Label
+
+    let action: @MainActor () -> Void
+
+    /// Chooses or toggles this option as if the user pressed it, doing nothing
+    /// when the option is disabled.
+    @MainActor public func trigger() {
+        guard isEnabled else { return }
+        action()
+    }
 }
