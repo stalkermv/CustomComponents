@@ -11,6 +11,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Depends on SwiftHelpers `2.0.0-beta.1` and SwiftUIHelpers `2.0.0-beta.3` or later; 1.x of SwiftHelpers no longer resolves.
 - `CustomPicker(selection:)` with a `Binding<Value?>` now uses optional selection instead of single selection over `Value?`. In custom styles an option tagged `nil`, such as `.tag(Int?.none)`, can no longer be selected; choosing the selected option again clears the selection instead.
 
 ### Fixed
