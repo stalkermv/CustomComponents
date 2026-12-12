@@ -60,7 +60,7 @@ jobs:
           log="${RUNNER_TEMP:-/tmp}/build.log"
           build() {
             xcodebuild build \
-              -scheme CustomComponents-Package \
+              -scheme CustomComponents \
               -destination "$DESTINATION" \
               -derivedDataPath "${RUNNER_TEMP:-/tmp}/CustomComponents-derived" \
               CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$log"
