@@ -1,10 +1,3 @@
-//
-//  EnvironmentValues.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 13.05.2025.
-//
-
 import SwiftUI
 
 extension EnvironmentValues {
@@ -20,7 +13,7 @@ extension EnvironmentValues {
     ///
     /// if let error = error {
     ///     Text(error.localizedDescription)
-    ///         .foregroundColor(.red)
+    ///         .foregroundStyle(.red)
     /// }
     /// ```
     ///

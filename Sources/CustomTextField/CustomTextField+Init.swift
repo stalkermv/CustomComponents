@@ -1,9 +1,3 @@
-//
-//  CustomTextField+Init.swift
-//
-//  Created by Valeriy Malishevskyi on 02.09.2024.
-//
-
 import SwiftUI
 
 extension CustomTextField where Label == Text, F == EmptyParseableFormatStyle {
@@ -204,7 +198,7 @@ extension CustomTextField where Label == Text, F == EmptyParseableFormatStyle {
 }
 
 extension CustomTextField where Label == Text, F == EmptyParseableFormatStyle {
-    
+
     /// Create an instance which binds over an arbitrary type, `V`.
     ///
     /// Use this initializer to create a text field that binds to a bound optional
@@ -227,7 +221,7 @@ extension CustomTextField where Label == Text, F == EmptyParseableFormatStyle {
     /// uses the
     /// <doc://com.apple.documentation/documentation/Foundation/NumberFormatter/Style/decimal>
     /// style, to allow entering a fractional part. As the user types, the bound
-    /// value updates, which in turn updates three ``Text`` views that use
+    /// value updates, which in turn updates three `Text` views that use
     /// different format styles. If the user enters text that doesn't represent
     /// a valid `Double`, the bound value doesn't update.
     ///
@@ -267,20 +261,20 @@ extension CustomTextField where Label == Text, F == EmptyParseableFormatStyle {
             set: { newValue in
                 var object: AnyObject?
                 var errorDescription: NSString?
-                
+
                 if formatter.getObjectValue(&object, for: newValue, errorDescription: &errorDescription),
                    let formattedValue = object as? V {
                     value.wrappedValue = formattedValue
                 }
             }
         )
-        
+
         self.init(label: Text(titleKey), text: binding, prompt: nil)
     }
 }
 
 extension CustomTextField where Label == Text {
-    
+
     /// Creates a text field that applies a format style to a bound optional
     /// value, with a label generated from a localized title string.
     ///

@@ -1,9 +1,4 @@
-//
-//  CustomStepperStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
+#if !os(tvOS)
 import SwiftUI
 
 /// A protocol that defines the complete visual layout and behavior of a custom stepper.
@@ -24,3 +19,5 @@ public protocol CustomStepperStyle: CustomStepperDecrementStyle, CustomStepperEl
     /// - Returns: A complete stepper view.
     @MainActor func makeBody(configuration: Configuration) -> Self.Body
 }
+
+#endif

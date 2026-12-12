@@ -1,9 +1,4 @@
-//
-//  CustomStepperElementStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
+#if !os(tvOS)
 import SwiftUI
 
 /// A protocol that defines both increment and decrement styles for a custom stepper.
@@ -36,3 +31,5 @@ public protocol CustomStepperIncrementStyle {
     /// - Returns: A view that performs an increment action.
     @MainActor func makeIncrement(configuration: CustomStepperElementConfiguration) -> IncrementBody
 }
+
+#endif

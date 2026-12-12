@@ -1,9 +1,3 @@
-//
-//  CustomCellStyleConfiguration.swift
-//
-//  Created by Valeriy Malishevskyi on 06.08.2024.
-//
-
 import SwiftUI
 
 /// A configuration object that describes the content provided to a `CustomCellStyle`.

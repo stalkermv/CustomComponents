@@ -1,16 +1,12 @@
-//
-//  Created by Valeriy Malishevskyi on 10.06.2024.
-//
-
 import SwiftUI
 
 public struct CustomSection<Header: View, Footer: View, Content: View>: View {
     @Environment(\.customSectionStyle) private var style
-    
+
     let header: Header
     let footer: Footer
     let content: Content
-    
+
     public init(
         @ViewBuilder content: () -> Content,
         @ViewBuilder header: () -> Header,
@@ -20,17 +16,17 @@ public struct CustomSection<Header: View, Footer: View, Content: View>: View {
         self.footer = footer()
         self.content = content()
     }
-    
+
     public init(@ViewBuilder content: () -> Content)
     where Header == EmptyView, Footer == EmptyView {
         self.init(content: content, header: { EmptyView() }, footer: { EmptyView() })
     }
-    
+
     public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Header)
     where Footer == EmptyView {
         self.init(content: content, header: header, footer: { EmptyView() })
     }
-    
+
     public var body: some View {
         let configuration = CustomSectionStyleConfiguration(
             header: CustomSectionStyleConfiguration.Header(header),
@@ -45,7 +41,7 @@ private struct CustomSectionResolver<Style>: View
 where Style: CustomSectionStyle {
     let style: Style
     let configuration: CustomSectionStyleConfiguration
-    
+
     var body: some View {
         style.makeBody(configuration: configuration)
     }
@@ -87,11 +83,11 @@ private struct PreviewSectionStyle: CustomSectionStyle {
             configuration.content
             configuration.footer
                 .font(.footnote)
-                .foregroundColor(.gray)
-            
+                .foregroundStyle(.gray)
+
             Text("Line limit: \(String(describing: lineLimit))")
                 .font(.subheadline)
-                .foregroundColor(.green)
+                .foregroundStyle(.green)
         }
     }
 }
@@ -101,15 +97,15 @@ private struct PreviewAlternativeSectionStyle: CustomSectionStyle {
         VStack(alignment: .leading) {
             configuration.header
                 .font(.title)
-                .foregroundColor(.blue)
+                .foregroundStyle(.blue)
             configuration.content
             configuration.footer
                 .font(.caption)
-                .foregroundColor(.red)
+                .foregroundStyle(.red)
         }
         .padding(8)
         .background(Color.gray.opacity(0.2))
-        .cornerRadius(8)
+        .clipShape(.rect(cornerRadius: 8))
     }
 }
 
@@ -124,7 +120,7 @@ private struct PreviewAlternativeSectionStyle: CustomSectionStyle {
         }
         .customSectionStyle(PreviewSectionStyle())
         .environment(\.lineLimit, 20)
-        
+
         CustomSection {
             Text("Section content")
         } header: {

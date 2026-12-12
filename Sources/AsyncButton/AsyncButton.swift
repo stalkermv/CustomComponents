@@ -1,10 +1,3 @@
-//
-//  AsyncButton.swift
-//  CustomComponents
-//
-//  Created by Valeriy Malishevskyi on 13.05.2025.
-//
-
 import SwiftUI
 
 /// A SwiftUI button that supports asynchronous actions with execution control and optional role and styling.
@@ -22,6 +15,20 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// `AsyncButton` does not draw a progress indicator. While the action runs it sets the
+/// `isLoading` environment value for its label, so the label or your `ButtonStyle` draws
+/// whatever it wants:
+///
+/// ```swift
+/// struct Label: View {
+///     @Environment(\.isLoading) private var isLoading
+///
+///     var body: some View {
+///         if isLoading { ProgressView() } else { Text("Submit") }
+///     }
+/// }
+/// ```
+///
 /// - Note: Internally, this button uses a unique `executionID` to trigger side effects via a custom modifier.
 ///
 /// - Parameters:
@@ -35,7 +42,7 @@ public struct AsyncButton<Label: View>: View {
     private let label: () -> Label
     private let role: ButtonRole?
     private let options: AsyncButtonOptions
-    
+
     var executionModifier: AsyncButtonExecutionModifier {
         AsyncButtonExecutionModifier(
             executionID: executionID,
@@ -44,10 +51,10 @@ public struct AsyncButton<Label: View>: View {
             action: action
         )
     }
-    
+
     @State private var isDisabled = false
     @State private var executionID: UUID?
-    
+
     /// Creates an `AsyncButton` with the given role, options, async action, and label.
     ///
     /// - Parameters:
@@ -66,13 +73,13 @@ public struct AsyncButton<Label: View>: View {
         self.action = action
         self.label = label
     }
-    
+
     public var body: some View {
         Button(role: role, action: performAction, label: label)
             .disabled(isDisabled)
             .modifier(executionModifier)
     }
-    
+
     private func performAction() {
         executionID = UUID()
     }

@@ -1,9 +1,4 @@
-//
-//  View+CustomStepperStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
+#if !os(tvOS)
 import SwiftUI
 
 extension View {
@@ -29,3 +24,5 @@ extension EnvironmentValues {
 private struct CustomStepperStyleKey: EnvironmentKey {
     nonisolated(unsafe) static let defaultValue: any CustomStepperStyle = DefaultCustomStepperStyle()
 }
+
+#endif

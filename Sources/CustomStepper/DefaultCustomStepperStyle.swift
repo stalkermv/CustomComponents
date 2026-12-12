@@ -1,9 +1,4 @@
-//
-//  DefaultCustomStepperStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
+#if !os(tvOS)
 import SwiftUI
 
 public struct DefaultCustomStepperStyle: CustomStepperStyle {
@@ -14,16 +9,18 @@ public struct DefaultCustomStepperStyle: CustomStepperStyle {
             configuration.increment
         }
     }
-    
+
     public func makeDecrement(configuration: CustomStepperElementConfiguration) -> some View {
         Button(action: configuration.onDecrement) {
             Image(systemName: "minus")
         }
     }
-    
+
     public func makeIncrement(configuration: CustomStepperElementConfiguration) -> some View {
         Button(action: configuration.onIncrement) {
             Image(systemName: "plus")
         }
     }
 }
+
+#endif

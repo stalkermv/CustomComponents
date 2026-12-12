@@ -1,9 +1,3 @@
-//
-//  CustomTextFieldStyleConfiguration.swift
-//
-//  Created by Valeriy Malishevskyi on 01.09.2024.
-//
-
 import SwiftUI
 
 /// A configuration object that provides context and content for rendering a `CustomTextFieldStyle`.

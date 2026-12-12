@@ -1,9 +1,3 @@
-//
-//  CustomCell.swift
-//
-//  Created by Valeriy Malishevskyi on 06.08.2024.
-//
-
 import SwiftUI
 import SwiftUIHelpers
 
@@ -28,14 +22,14 @@ import SwiftUIHelpers
 /// You can override the visual style using `.customCellStyle(...)`.
 public struct CustomCell<Content, Image, Secondary, Accessory> : View
 where Content: View, Image: View, Secondary: View, Accessory: View {
-    
+
     @Environment(\.customCellStyle) var style
-    
+
     @ViewBuilder var content: Content
     @ViewBuilder var image: Image
     @ViewBuilder var secondary: Secondary
     @ViewBuilder var accessory: Accessory
-        
+
     public var body: some View {
         let configuration = CustomCellStyleConfiguration(
             label: .init(body: AnyView(content)),
@@ -43,7 +37,7 @@ where Content: View, Image: View, Secondary: View, Accessory: View {
             image: .init(body: AnyView(image)),
             accessory: .init(body: AnyView(accessory))
         )
-        
+
         AnyView(style.resolve(configuration))
     }
 }
@@ -52,7 +46,7 @@ private struct CustomCellResolver<Style>: View
 where Style: CustomCellStyle {
     let style: Style
     let configuration: CustomCellStyleConfiguration
-    
+
     var body: some View {
         style.makeBody(configuration: configuration)
     }
@@ -89,17 +83,17 @@ extension CustomCell {
 
 private struct PreviewCellStyle: CustomCellStyle {
     @Environment(\.lineLimit) private var lineLimit
-    
+
     func makeBody(configuration: Configuration) -> some View {
         HStack {
             configuration.image
             configuration.label
             Spacer()
             configuration.accessory
-            
+
             Text("Line limit: \(String(describing: lineLimit))")
                 .font(.caption)
-                .foregroundColor(.gray)
+                .foregroundStyle(.gray)
                 .padding(.leading, 8)
         }
         .padding()
@@ -112,13 +106,13 @@ private struct PreviewCellStyle: CustomCellStyle {
         CustomCell {
             Text("Default")
         }
-        
+
         CustomCell {
             Text("With image")
         } image: {
             Image(systemName: "star")
         }
-        
+
         CustomCell {
             Text("Subtitle")
         } secondary: {
@@ -126,7 +120,7 @@ private struct PreviewCellStyle: CustomCellStyle {
         }
         .customCellStyle(PreviewCellStyle())
         .environment(\.lineLimit, 20)
-        
+
         CustomCell {
             Text("Accessory")
         } accessory: {

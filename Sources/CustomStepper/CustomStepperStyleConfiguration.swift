@@ -1,9 +1,4 @@
-//
-//  CustomStepperStyleConfiguration.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
+#if !os(tvOS)
 import SwiftUI
 
 /// A configuration object provided to custom stepper styles.
@@ -41,3 +36,5 @@ public struct CustomStepperConfiguration {
     /// The increment control view.
     public let increment: Increment
 }
+
+#endif

@@ -1,9 +1,4 @@
-//
-//  DefaultCustomStepperElementStyle.swift
-//
-//  Created by Valeriy Malishevskyi on 15.09.2024.
-//
-
+#if !os(tvOS)
 import SwiftUI
 
 public struct DefaultCustomStepperElementStyle: CustomStepperElementStyle {
@@ -19,3 +14,5 @@ public struct DefaultCustomStepperElementStyle: CustomStepperElementStyle {
         }
     }
 }
+
+#endif

@@ -1,10 +1,3 @@
-//
-//  EnvironmentValues+CustomContentUnavailableView.swift
-//  UIComponents
-//
-//  Created by Valeriy Malishevskyi on 09.07.2025.
-//
-
 import SwiftUI
 
 extension EnvironmentValues {
@@ -35,7 +28,7 @@ extension CustomContentUnavailableViewStyle {
 private struct CustomContentUnavailableViewResolver<Style: CustomContentUnavailableViewStyle>: View {
     let style: Style
     let configuration: CustomContentUnavailableViewStyleConfiguration
-    
+
     var body: some View {
         style.makeBody(configuration: configuration)
     }

@@ -1,10 +1,3 @@
-//
-//  CustomContentUnavailableView.swift
-//  UIComponents
-//
-//  Created by Valeriy Malishevskyi on 09.07.2025.
-//
-
 import SwiftUI
 
 /// A styleable replacement for SwiftUI's `ContentUnavailableView`.
@@ -18,11 +11,11 @@ import SwiftUI
 /// ```
 public struct CustomContentUnavailableView<Label: View, Description: View, Actions: View>: View {
     @Environment(\.customContentUnavailableViewStyle) private var style
-    
+
     private let label: Label
     private let description: Description
     private let actions: Actions
-    
+
     /// Creates an unavailable content view with label, description, and actions builders.
     public init(
         @ViewBuilder label: () -> Label,
@@ -33,7 +26,7 @@ public struct CustomContentUnavailableView<Label: View, Description: View, Actio
         self.description = description()
         self.actions = actions()
     }
-    
+
     public var body: some View {
         let configuration = CustomContentUnavailableViewStyleConfiguration(
             label: .init(body: AnyView(label)),

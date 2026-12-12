@@ -1,13 +1,40 @@
 {
-  "originHash" : "98834cb0718dc8b8a6c7752e723e24200ef22c74c1736133df15f63fd1eadb1d",
+  "originHash" : "68dac3029052dfd799ee02dd34b16b8c20cae210373fbfd424f22c2ea34898f5",
   "pins" : [
+    {
+      "identity" : "swift-docc-plugin",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-docc-plugin",
+      "state" : {
+        "revision" : "647c708be89f834fa6a6d4945442793a77ddf5b6",
+        "version" : "1.5.0"
+      }
+    },
+    {
+      "identity" : "swift-docc-symbolkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-docc-symbolkit",
+      "state" : {
+        "revision" : "b45d1f2ed151d057b54504d653e0da5552844e34",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-log",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-log.git",
+      "state" : {
+        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
+        "version" : "1.18.0"
+      }
+    },
     {
       "identity" : "swifthelpers",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stalkermv/SwiftHelpers.git",
       "state" : {
-        "revision" : "3d6eda3fbfe4e8607731c3a9c6e2d30711b8024d",
-        "version" : "1.0.3"
+        "revision" : "b6a6276256384ff88bc5c617427bf5a6441459de",
+        "version" : "2.0.0-beta.1"
       }
     },
     {
@@ -15,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stalkermv/SwiftUIBackports.git",
       "state" : {
-        "revision" : "773616b25f6997fb79e36d9cf4b56522ca5888f0",
-        "version" : "1.1.1"
+        "revision" : "fe70f5e0d5d9e9fb98e33f4b9b562c4444b21e4f",
+        "version" : "2.0.0-beta.1"
       }
     },
     {
@@ -24,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stalkermv/SwiftUIHelpers.git",
       "state" : {
-        "revision" : "5a1b7138c7b9db75deff39717138ad833aa4c8b8",
-        "version" : "1.0.1"
+        "revision" : "b42445cb60c3ca282fce38af2b4e73d22e3cd6cf",
+        "version" : "2.0.0-beta.3"
       }
     }
   ],
