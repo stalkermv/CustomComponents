@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Added
 
 - `CustomPicker`: optional single selection via `Binding<SelectionValue?>` (plus `EmptyView`-label overloads for required, optional, and multiple selection), where tapping the already-selected option clears the selection back to `nil`.
+- `CustomPickerItemConfiguration.trigger()` chooses or toggles an option as if it were pressed, for custom item styles that do not use a `Button`. It does nothing for a disabled option.
 
 ### Changed
 
