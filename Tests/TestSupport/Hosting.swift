@@ -17,6 +17,32 @@ package final class Hosting {
         window.isReleasedWhenClosed = false
         window.contentView = NSHostingView(rootView: view)
         window.layoutIfNeeded()
+        window.orderBack(nil)
+    }
+
+    /// Makes the window the key window, as it must be for SwiftUI to act on mouse events.
+    package func makeKey() {
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    deinit {
+        MainActor.assumeIsolated { window.close() }
+    }
+
+    /// Sends a left-mouse event at a point of the window's content, measured from its lower left corner.
+    package func mouse(_ type: NSEvent.EventType, at point: CGPoint) {
+        guard let event = NSEvent.mouseEvent(
+            with: type,
+            location: point,
+            modifierFlags: [],
+            timestamp: ProcessInfo.processInfo.systemUptime,
+            windowNumber: window.windowNumber,
+            context: nil,
+            eventNumber: 0,
+            clickCount: 1,
+            pressure: type == .leftMouseUp ? 0 : 1
+        ) else { return }
+        window.sendEvent(event)
     }
 }
 

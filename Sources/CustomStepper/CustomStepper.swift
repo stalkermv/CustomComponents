@@ -30,6 +30,8 @@ where Label : View {
     @Environment(\.customStepperStyle) private var style
     @Environment(\.customStepperElementStyle) private var elementStyle
 
+    @State private var presses = 0
+
     private let label: Label
     private let onIncrement: () -> ((() -> Void)?)
     private let onDecrement: () -> ((() -> Void)?)
@@ -40,7 +42,8 @@ where Label : View {
     ///   - label: A view describing the stepper.
     ///   - onIncrement: Returns the increment action, or `nil` to disable the button.
     ///   - onDecrement: Returns the decrement action, or `nil` to disable the button.
-    ///   - onEditingChanged: Accepted for parity with `Stepper`; it is not called yet.
+    ///   - onEditingChanged: Called with `true` when a button is pressed and with
+    ///     `false` when the last pressed button is released.
     public init(
         @ViewBuilder label: () -> Label,
         onIncrement: @escaping () -> ((() -> Void)?),
@@ -51,6 +54,17 @@ where Label : View {
         self.onIncrement = onIncrement
         self.onDecrement = onDecrement
         self.onEditingChanged = onEditingChanged
+    }
+
+    /// Counts the buttons held down and reports when the first goes down and the last comes up.
+    private func trackPress(_ began: Bool) {
+        let before = presses
+        presses += began ? 1 : -1
+        if before == 0, presses == 1 {
+            onEditingChanged(true)
+        } else if before == 1, presses == 0 {
+            onEditingChanged(false)
+        }
     }
 
     @MainActor public var body: some View {
@@ -65,9 +79,11 @@ where Label : View {
 
         let decrement = (elementStyle ?? style).makeDecrement(configuration: elementConfiguration)
             .disabled(resolvedOnDecrement == nil)
+            .reportingStepperPresses(isActive: resolvedOnDecrement != nil, trackPress)
 
         let increment = (elementStyle ?? style).makeIncrement(configuration: elementConfiguration)
             .disabled(resolvedOnIncrement == nil)
+            .reportingStepperPresses(isActive: resolvedOnIncrement != nil, trackPress)
 
         let configuration = CustomStepperConfiguration(
             label: .init(body: .init(label)),

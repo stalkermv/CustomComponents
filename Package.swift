@@ -59,7 +59,7 @@ let componentTestTargets: [Target] = [
     .testTarget(name: "CustomPickerTests", dependencies: ["CustomPicker"]),
     .testTarget(name: "DynamicScrollTests", dependencies: ["DynamicScroll", "TestSupport"]),
     .testTarget(name: "CustomCellTests", dependencies: ["CustomCell"]),
-    .testTarget(name: "CustomStepperTests", dependencies: ["CustomStepper"]),
+    .testTarget(name: "CustomStepperTests", dependencies: ["CustomStepper", "TestSupport"]),
     .testTarget(name: "CustomTextFieldTests", dependencies: ["CustomTextField", "TestSupport"]),
     .testTarget(name: "CustomSectionTests", dependencies: ["CustomSection", "TestSupport"]),
     .testTarget(name: "CustomComponentsImportTests", dependencies: ["CustomComponents"]),

@@ -12,7 +12,8 @@ extension CustomStepper {
     ///   - value: The value to change.
     ///   - step: The amount added or subtracted. Defaults to `1`.
     ///   - label: A view describing the stepper.
-    ///   - onEditingChanged: Accepted for parity with `Stepper`; it is not called yet.
+    ///   - onEditingChanged: Called with `true` when a button is pressed and with
+    ///     `false` when the last pressed button is released.
     public init<V>(
         value: Binding<V>,
         step: V.Stride = 1,
@@ -39,7 +40,8 @@ extension CustomStepper {
     ///   - bounds: The values the stepper may reach.
     ///   - step: The amount added or subtracted. Defaults to `1`.
     ///   - label: A view describing the stepper.
-    ///   - onEditingChanged: Accepted for parity with `Stepper`; it is not called yet.
+    ///   - onEditingChanged: Called with `true` when a button is pressed and with
+    ///     `false` when the last pressed button is released.
     public init<V>(
         value: Binding<V>,
         in bounds: ClosedRange<V>,

@@ -15,6 +15,7 @@ All notable changes to this project are documented in this file.
 ### Fixed
 
 - The default `CustomPicker` style ignored `currentValueLabel`. It now passes it to the system `Picker`, which shows it on iOS 18, macOS 15, tvOS 18, watchOS 11 and later; earlier systems show the selected option.
+- `CustomStepper` never called `onEditingChanged`. It now reports `true` when a button is pressed and `false` when the last pressed button is released, however long it is held, including when the press is cancelled. A button with nothing to do reports nothing.
 - `AsyncButton` could leave its loading indicator on: a run replaced with `.enabledDuringExecution` still turned `isLoading` on after its replacement had finished.
 - `AsyncButton` released away from the main thread no longer traps.
 - `CustomPicker` no longer crashes when the type-erased selection of a custom style is set to a value of another type; the write is ignored.
@@ -24,7 +25,7 @@ All notable changes to this project are documented in this file.
 
 ### Documentation
 
-- `CustomStepper` has documentation of its own in place of text describing SwiftUI's `Stepper`, and it states that `onEditingChanged` is not called yet.
+- `CustomStepper` has documentation of its own in place of text describing SwiftUI's `Stepper`.
 - DocC catalog with an overview and a getting started guide, published for every module by a documentation workflow.
 - The README lists the three kinds of `CustomPicker` selection.
 - `.disabled(true)` inside a `CustomPicker` option does not reach the picker, so the option stays selectable; use `.selectionDisabled()` on the option. Noted in the README.

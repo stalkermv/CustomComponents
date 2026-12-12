@@ -12,7 +12,8 @@ extension CustomStepper {
     ///   - step: The amount added or subtracted. Defaults to `1`.
     ///   - format: The format each new value is passed through.
     ///   - label: A view describing the stepper.
-    ///   - onEditingChanged: Accepted for parity with `Stepper`; it is not called yet.
+    ///   - onEditingChanged: Called with `true` when a button is pressed and with
+    ///     `false` when the last pressed button is released.
     public init<F>(
         value: Binding<F.FormatInput>,
         step: F.FormatInput.Stride = 1,
@@ -47,7 +48,8 @@ extension CustomStepper {
     ///   - step: The amount added or subtracted. Defaults to `1`.
     ///   - format: The format each new value is passed through.
     ///   - label: A view describing the stepper.
-    ///   - onEditingChanged: Accepted for parity with `Stepper`; it is not called yet.
+    ///   - onEditingChanged: Called with `true` when a button is pressed and with
+    ///     `false` when the last pressed button is released.
     public init<F>(
         value: Binding<F.FormatInput>,
         in bounds: ClosedRange<F.FormatInput>,
